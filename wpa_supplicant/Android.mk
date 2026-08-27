@@ -1697,6 +1697,10 @@ include $(CLEAR_VARS)
 LOCAL_MODULE := wpa_supplicant
 LOCAL_PROPRIETARY_MODULE := true
 LOCAL_MODULE_RELATIVE_PATH := hw
+# The legacy MT6757 private driver calls through function pointers whose
+# prototypes do not match Android 10's CFI type metadata. Limit the workaround
+# to the supplicant executable instead of disabling CFI platform-wide.
+LOCAL_SANITIZE := never
 ifdef CONFIG_DRIVER_CUSTOM
 LOCAL_STATIC_LIBRARIES := libCustomWifi
 endif
